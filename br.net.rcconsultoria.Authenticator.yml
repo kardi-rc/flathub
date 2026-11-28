@@ -1,0 +1,29 @@
+id: br.net.rcconsultoria.Authenticator
+runtime: org.freedesktop.Platform
+runtime-version: '26.08'
+sdk: org.freedesktop.Sdk
+command: rc-pass-authenticator
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  - --share=network
+
+modules:
+  - name: rc-pass-authenticator
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 rc-pass-authenticator /app/bin/rc-pass-authenticator
+      - install -Dm644 br.net.rcconsultoria.Authenticator.desktop /app/share/applications/br.net.rcconsultoria.Authenticator.desktop
+      - install -Dm644 br.net.rcconsultoria.Authenticator.metainfo.xml /app/share/metainfo/br.net.rcconsultoria.Authenticator.metainfo.xml
+      - install -Dm644 icons/hicolor/128x128/apps/br.net.rcconsultoria.Authenticator.png /app/share/icons/hicolor/128x128/apps/br.net.rcconsultoria.Authenticator.png
+      - install -Dm644 icons/hicolor/256x256/apps/br.net.rcconsultoria.Authenticator.png /app/share/icons/hicolor/256x256/apps/br.net.rcconsultoria.Authenticator.png
+      - install -Dm644 icons/hicolor/512x512/apps/br.net.rcconsultoria.Authenticator.png /app/share/icons/hicolor/512x512/apps/br.net.rcconsultoria.Authenticator.png
+    sources:
+      - type: archive
+        url: https://rc-pass.rcconsultoria.net.br/downloads/authenticator-linux/rc-pass-authenticator-0.1.0-linux-x86_64.tar.gz
+        sha256: 7a3ff306f75433c8ecf0addadccde2f7791db3d6ea066c0667b4f4d51b0835f5
+        only-arches:
+          - x86_64
